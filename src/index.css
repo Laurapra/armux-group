@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Tokens de marca ---------- */
+@theme {
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Orbitron Variable", "Sora Variable", sans-serif;
+
+  --color-flame-400: #ff8a5c;
+  --color-flame-500: #e8622f;
+  --color-flame-600: #cc4a1c;
+  --color-flame-700: #a83b14;
+
+  --color-navy-500: #4460a8;
+  --color-navy-600: #34539a;
+  --color-navy-700: #264a82;
+  --color-navy-800: #1b3a66;
+  --color-navy-900: #10264a;
+  --color-navy-950: #081528;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-reverse: spin 60s linear infinite reverse;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ---------- Tokens semánticos (cambian con el tema) ---------- */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #e9eef7;
+  --fg: #0b1b33;
+  --muted: #4d5c76;
+  --line: #d9e1ee;
+  --accent: #c2461a;
+  --primary: #264a82;
+  --glow: rgba(52, 83, 154, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #050c18;
+  --surface: #0b182b;
+  --surface-2: #11223d;
+  --fg: #f1f4f9;
+  --muted: #9babc4;
+  --line: #1c2f50;
+  --accent: #ff7d4a;
+  --primary: #8eadf0;
+  --glow: rgba(68, 96, 168, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-flame-500);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Utilidades propias ---------- */
+@utility shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+
+@utility mask-fade {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 75%);
+}
+
+@utility mask-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
